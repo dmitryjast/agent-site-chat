@@ -1,0 +1,54 @@
+{
+  "name": "agent-name",
+  "version": "0.1.0",
+  "description": "One sentence: what the agent does and for whom.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "prepare": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test && npm run build",
+    "try": "tsx --env-file-if-exists=.env examples/cli/run.ts",
+    "eval": "tsx --env-file-if-exists=.env evals/run.ts",
+    "eval:regrade": "tsx evals/regrade.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/openai": "^4.0.134",
+    "ai": "^7.1.5",
+    "undici": "^7.30.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.9",
+    "tsup": "^8.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.7.3",
+    "vitest": "^4.0.18"
+  },
+  "keywords": [
+    "ai-agent",
+    "llm",
+    "vercel-ai-sdk",
+    "evals"
+  ]
+}
