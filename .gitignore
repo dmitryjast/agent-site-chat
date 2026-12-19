@@ -18,3 +18,9 @@ evals/results/
 .vscode/*
 !.vscode/extensions.json
 *.log
+.models/
+
+# Keys and certificates never belong in the repository
+*.pem
+*.key
+.npmrc

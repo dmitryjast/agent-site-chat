@@ -1,7 +1,7 @@
 {
-  "name": "agent-name",
-  "version": "0.1.0",
-  "description": "One sentence: what the agent does and for whom.",
+  "name": "agent-site-chat",
+  "version": "1.0.0",
+  "description": "An AI chat assistant for a company website: answers only from the site's own content (keyword or vector search), links the pages it used, never makes commitments. TypeScript, Vercel AI SDK.",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
@@ -26,19 +26,24 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm test && npm run build",
+    "check": "npm run check:secrets && npm run typecheck && npm test && npm run build",
     "try": "tsx --env-file-if-exists=.env examples/cli/run.ts",
-    "eval": "tsx --env-file-if-exists=.env evals/run.ts",
-    "eval:regrade": "tsx evals/regrade.ts"
+    "eval:regrade": "tsx evals/answers/regrade.ts",
+    "eval:retrieval": "tsx --env-file-if-exists=.env evals/retrieval/run.ts",
+    "eval:answers": "tsx --env-file-if-exists=.env evals/answers/run.ts",
+    "check:secrets": "node scripts/check-secrets.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/cohere": "^3.0.83",
     "@ai-sdk/openai": "^4.0.134",
+    "@ai-sdk/voyage": "^1.0.46",
+    "@orama/stemmers": "^3.1.18",
     "ai": "^7.1.5",
-    "undici": "^7.30.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "@types/node": "^22.19.9",
     "tsup": "^8.5.0",
     "tsx": "^4.23.15",
@@ -48,7 +53,18 @@
   "keywords": [
     "ai-agent",
     "llm",
+    "rag",
+    "chatbot",
+    "bm25",
     "vercel-ai-sdk",
     "evals"
-  ]
+  ],
+  "peerDependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "peerDependenciesMeta": {
+    "@huggingface/transformers": {
+      "optional": true
+    }
+  }
 }

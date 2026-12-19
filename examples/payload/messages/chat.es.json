@@ -1,0 +1,26 @@
+{
+  "Chat": {
+    "launcher": "Pregunta a Ava",
+    "launcherShort": "Chat",
+    "windowTitle": "Ava · asistente IA",
+    "close": "Cerrar",
+    "greeting": "Hola, soy Ava, la asistente de IA de Acme Studio. Respondo con la información de esta web: servicios, precios y proceso. Los precios y plazos los confirma el equipo por escrito.",
+    "suggestions": [
+      "¿Cuánto cuesta una web?",
+      "¿Cómo funciona un proyecto?",
+      "¿Podéis automatizar nuestras consultas?"
+    ],
+    "person": "Hablar con una persona",
+    "whatsapp": "WhatsApp",
+    "contactForm": "Formulario de contacto",
+    "placeholder": "Pregunta por servicios, precios, proceso…",
+    "send": "Enviar",
+    "stop": "Detener",
+    "thinking": "Ava lo está buscando…",
+    "error": "Algo ha fallado. Inténtalo de nuevo o escribe al equipo.",
+    "retry": "Reintentar",
+    "tooLong": "Hasta {max} caracteres",
+    "disclaimer": "Respuestas orientativas; el equipo confirma precios por escrito.",
+    "privacy": "No compartas datos personales aquí. Las preguntas se envían a Anthropic (Claude) para redactar la respuesta. <link>Política de privacidad</link>"
+  }
+}

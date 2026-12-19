@@ -4,9 +4,10 @@ Instructions for AI coding agents working in this repository. Humans: see [READM
 
 ## Project
 
-`agent-name` is a TypeScript library: an AI agent that <does what, for whom>. It is a library,
-not a service: no HTTP server, no database, no queue. Those live in the host application
-(see `examples/`).
+`agent-site-chat` is a TypeScript library: an AI chat assistant for a company website that
+answers visitors' questions only from the site's own content (RAG: BM25 or vectors), links the
+pages it used and never makes commitments. It is a library, not a service: no HTTP server, no
+database, no queue. Those live in the host application (see `examples/payload/`).
 
 ## Commands
 
@@ -15,31 +16,43 @@ npm install          # also builds dist/ (prepare)
 npm run typecheck    # tsc --noEmit
 npm test             # unit tests (Vitest): no network, no API keys
 npm run build        # tsup → dist/ (ESM + .d.ts)
-npm run check        # all three above: run before every commit
+npm run check:secrets  # refuses keys and filled-in env files in anything git would commit
+npm run check        # check:secrets + the three above: run before every commit
 
-npm run try -- <input>                       # one real run — PAID, needs .env
-npm run eval                                 # evals — PAID, needs .env
+npm run try -- "<question>" [--es]           # one real answer on the demo site — PAID, needs .env
+npm run eval:retrieval -- bm25               # search quality, keyword variants — free
+npm run eval:retrieval                       # all variants — model-query variants PAID (~$0.01 once)
+npm run eval:answers [-- nojudge]            # answer quality — PAID (~$0.15 / ~$0.02), needs .env
 npm run eval:regrade -- evals/results/<file> # re-grade saved results — free
 ```
 
-**Never run `npm run try` or `npm run eval` without the user's explicit approval**: they call
-paid APIs. State the expected cost first.
+**Never run `npm run try`, `npm run eval:answers` or a paid `eval:retrieval` variant without the
+user's explicit approval**: they call paid APIs. State the expected cost first. The full
+command list is in the README ("Commands").
 
 ## Layout
 
 The rules are in [STRUCTURE.md](STRUCTURE.md): folders by stage of the job from the first file,
-shared `providers/` and `net/`, one public entry `src/index.ts`, tests next to the part they check.
+shared `providers/`, one public entry `src/index.ts`, tests next to the part they check.
+The full tree, one line per file, is in the README ("Project structure"): keep it in sync.
 
 ```
 src/
   index.ts            public API
-  feature/            the agent (rename to its job); one folder per stage
+  chat/
+    knowledge/        content → chunks; ChunkStore; incremental sync
+    search/           tokenizer, synonyms, BM25, vectors, hybrid, Retriever
+    embeddings/       local (transformers.js) and hosted embedders
+    answer/           instructions, link checks, session, answerChat, streamChat
   providers/          model factory (AI SDK providers) and the pricing table
-  net/                safeFetch: SSRF-safe HTTP for every URL that comes from outside
   **/__tests__/       unit tests next to the code they cover
-evals/                cases, graders, runner (not part of the package)
-examples/cli/         run the agent once from the terminal
-examples/<host>/      reference integration; excluded from tsc
+evals/
+  fixtures/democompany/  the demo company's site (fictional; the only content in this repo)
+  retrieval/          search evals (free for keyword variants)
+  answers/            answer evals: cases, code graders, judge, runner, regrade
+examples/cli/         ask the demo site one question
+examples/payload/     reference integration (Payload CMS + Next.js); excluded from tsc
+scripts/              check-secrets.mjs
 ```
 
 ## Architecture rules
@@ -55,8 +68,11 @@ examples/<host>/      reference integration; excluded from tsc
 
 ## Security invariants (do not weaken; add tests when touching them)
 
-- Every outgoing request to an address from outside goes through `safeFetch` (`src/net/`).
-  Do not call `fetch` directly on such URLs.
+- Only links to pages the search returned survive (`keepKnownLinks`); never loosen
+  `resolveLink` to guess between pages or to repair links to other sites.
+- The browser gets an allow-list: the answer's text and the found pages. Never forward search
+  passages, provider metadata, reasoning or error details in the UI stream.
+- Earlier messages are passed to the model as text only (no tool or data parts).
 - Tools are bound to their context. Where the model chooses a target, it picks from a list
   (`z.enum`), never a free string.
 - User input, fetched pages and tool results are untrusted data: they are wrapped in tags and
@@ -66,12 +82,23 @@ examples/<host>/      reference integration; excluded from tsc
 
 ## Agent-specific rules
 
-<!-- Replace with the rules of this agent: what it must never do, which facts come from where. -->
+- The assistant answers **only** from the search results; prices and figures only as the site
+  states them; it never confirms a price, discount, deadline or date in the company's name.
+- It says it is an AI when asked, never asks for personal data, never repeats it, and always
+  offers the contact path.
+- Company facts (name, assistant name, contact details, hours) come from `ChatSite`, given by
+  the host; the time comes from the host per request (after the cached part of the prompt).
+- Content adapters pass only published records and public fields: never a settings document
+  (keys, SMTP passwords) into the knowledge.
+- Owner notifications (Telegram) never contain a visitor's question or the answer.
+- The repository contains no real company: demos and tests use DemoCompany / Acme Studio and
+  `.example` domains.
 
 ## Tests and evals
 
-- Unit tests must not touch the network: mock models with `ai/test`, replace `undici` /
-  `node:dns` with `vi.mock`, use fixtures. Pattern: `src/net/__tests__/safeFetch.test.ts`.
+- Unit tests must not touch the network: mock models with `ai/test` (`MockEmbeddingModelV4`,
+  `MockLanguageModelV4`), fake embedders with fixed vectors. Patterns:
+  `src/chat/__tests__/retrieval.test.ts`, `src/chat/search/__tests__/vectors.test.ts`.
 - When adding a protection, break it on purpose once and check that a test fails.
 - Every test file is listed in the README section "What the automated tests check", in plain words.
 - Prompt, schema or model changes: run the evals before and after (with approval) and report

@@ -1,0 +1,26 @@
+{
+  "Chat": {
+    "launcher": "Ask Ava",
+    "launcherShort": "Chat",
+    "windowTitle": "Ava · AI assistant",
+    "close": "Close",
+    "greeting": "Hi, I'm Ava — Acme Studio's AI assistant. I answer from this website: services, prices, process. Prices and timelines are confirmed by the team in writing.",
+    "suggestions": [
+      "How much does a website cost?",
+      "How does a project work?",
+      "Can you automate our enquiries?"
+    ],
+    "person": "Talk to a person",
+    "whatsapp": "WhatsApp",
+    "contactForm": "Contact form",
+    "placeholder": "Ask about services, prices, process…",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "Ava is looking it up…",
+    "error": "Something went wrong. Please try again, or write to the team.",
+    "retry": "Try again",
+    "tooLong": "Up to {max} characters",
+    "disclaimer": "AI answers are a guide; the team confirms prices in writing.",
+    "privacy": "Please don't share personal data here. Questions are sent to Anthropic (Claude) to write the answer. <link>Privacy policy</link>"
+  }
+}

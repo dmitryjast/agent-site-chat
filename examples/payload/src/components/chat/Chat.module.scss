@@ -1,0 +1,346 @@
+@use 'breakpoints' as *;
+
+// The chat button sits left of "back to top" (bottom right, 48px + 12px gap);
+// the window opens above both. The cookie bar (z-index 300) stays on top of them.
+
+.launcher {
+  position: fixed;
+  right: 84px;
+  bottom: 24px;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 18px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover,
+  &[data-open] {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  @include down(mobile) {
+    right: 72px;
+    bottom: 16px;
+    height: 44px;
+    padding: 0 14px;
+  }
+}
+
+.launcherIcon {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--color-lime);
+  // "Online": the site's status-light blink (hero's Lead pipeline, top bar). Still when the
+  // window is open, on hover and for visitors who asked for less motion.
+  animation: blink 1.4s steps(2) infinite;
+
+  .launcher:hover &,
+  .launcher[data-open] & {
+    background: var(--color-ink);
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.launcherShort {
+  display: none;
+}
+
+@include down(mobile) {
+  .launcherLong {
+    display: none;
+  }
+
+  .launcherShort {
+    display: inline;
+  }
+}
+
+// ---- Window
+
+.panel {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: min(640px, calc(100vh - 120px));
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+
+  &[hidden] {
+    display: none;
+  }
+
+  // On a phone the window takes the screen above the button
+  @include down(mobile) {
+    inset: 0 0 72px;
+    width: auto;
+    height: auto;
+    border-width: 0 0 2px;
+  }
+}
+
+.titleBar {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.windowTitle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.windowIcon {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--color-lime);
+  outline: 1px solid var(--color-ink);
+}
+
+.close {
+  padding: 0 18px;
+  border: 0;
+  border-left: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+// ---- Conversation
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 15px;
+  line-height: 1.5;
+
+  p + p,
+  p + ul,
+  ul + p {
+    margin-top: 8px;
+  }
+
+  ul {
+    padding-left: 18px;
+    list-style: square;
+  }
+
+  li + li {
+    margin-top: 4px;
+  }
+}
+
+.assistant,
+.user {
+  max-width: 88%;
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+}
+
+.assistant {
+  align-self: flex-start;
+  background: var(--color-cream);
+}
+
+.user {
+  align-self: flex-end;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  white-space: pre-wrap;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    background: var(--color-lime);
+  }
+}
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+
+  a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      background: var(--color-lime);
+    }
+  }
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    padding: 8px 12px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-lime);
+    }
+  }
+}
+
+.thinking {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.error {
+  padding: 12px 14px;
+  border: 1px solid var(--color-error);
+  background: var(--color-error-bg);
+
+  button {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+}
+
+// ---- Input and notes
+
+.form {
+  display: flex;
+  border-top: 2px solid var(--color-ink);
+}
+
+.input {
+  flex: 1;
+  min-height: 56px;
+  max-height: 140px;
+  padding: 12px 14px;
+  border: 0;
+  resize: none;
+  font: inherit;
+  font-size: 15px;
+
+  &:focus {
+    outline: none;
+    background: var(--color-cream);
+  }
+
+  &[aria-invalid] {
+    background: var(--color-error-bg);
+  }
+}
+
+.send {
+  padding: 0 18px;
+  border: 0;
+  border-left: 2px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.tooLong {
+  padding: 0 14px 8px;
+  font-size: 12px;
+  color: var(--color-error);
+}
+
+.notes {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--color-line-strong);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+
+  p + p {
+    margin-top: 4px;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
