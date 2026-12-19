@@ -1,7 +1,9 @@
 // Takes a README screenshot from a static HTML page in docs/ with the Chrome installed on this
 // machine (headless, no extra dependencies):
 //
-//   npm run screenshot -- docs/<name>.html [width] [height]     → docs/<name>.png
+//   npm run screenshot -- docs/<name>.html [width] [height] [scale]     → docs/<name>.png
+//
+// scale: 2 by default (sharp text); 1.5 for a long page that would be too heavy at 2.
 //
 // The page is committed next to the picture, so it can be re-shot when the widget or the
 // answers change. Rules for what goes on it: STRUCTURE.md, "Screenshots".
@@ -11,9 +13,9 @@ import { existsSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const [page, width = '1200', height = '1030'] = process.argv.slice(2)
+const [page, width = '1200', height = '1030', scale = '2'] = process.argv.slice(2)
 if (!page?.endsWith('.html') || !existsSync(page)) {
-  console.error('Usage: npm run screenshot -- docs/<name>.html [width] [height]')
+  console.error('Usage: npm run screenshot -- docs/<name>.html [width] [height] [scale]')
   process.exit(1)
 }
 
@@ -36,7 +38,7 @@ execFileSync(
     '--headless=new',
     '--disable-gpu',
     '--hide-scrollbars',
-    '--force-device-scale-factor=2', // sharp on retina screens and on GitHub
+    `--force-device-scale-factor=${scale}`, // 2: sharp on retina screens and on GitHub
     `--window-size=${width},${height}`,
     `--screenshot=${path.resolve(output)}`,
     pathToFileURL(path.resolve(page)).href,
@@ -45,5 +47,5 @@ execFileSync(
 )
 
 const kb = Math.round(statSync(output).size / 1024)
-console.log(`${output}: ${width}×${height} at 2x, ${kb} KB`)
-if (kb > 600) console.warn('Over 600 KB: make the page smaller or crop it')
+console.log(`${output}: ${width}×${height} at ${scale}x, ${kb} KB`)
+if (kb > 600) console.warn('Over 600 KB: try scale 1.5, a smaller page, or crop it')

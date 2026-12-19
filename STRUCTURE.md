@@ -75,7 +75,8 @@ scripts/
     feeds the CLI, the evals and the screenshots. No real client, no site the agent was first
     built for, no owner's company name — in code, tests, fixtures, examples, docs or commit
     messages. Measured numbers from a live deployment are quoted without naming it ("measured on
-    a live bilingual services website").
+    a live bilingual services website"). Well-known public sites recorded as reference cases
+    (`example.com`, `google.com`) are fine: they are neither clients nor the owner's.
 11. **Keys never reach git.** Keys live only in the git-ignored `.env`; `.env.example` keeps empty
     values. `npm run check` starts with `check:secrets`, which refuses keys, tokens, private keys,
     database URLs with a password and filled-in env files in anything git would commit; CI runs
@@ -112,9 +113,10 @@ a report, an e-mail). How to take it:
 4. **Nothing private**: no personal data, no names of real people or companies, no keys, no
    admin links, no e-mail addresses other than `@<demo>.example`.
 5. **Take it** with `npm run screenshot -- docs/<name>.html <width> <height>`: the Chrome
-   installed on the machine, headless, at 2× for sharp text. Width about 1200 px; the height
-   chosen so that **nothing is cut** (the page's scroll areas show all their content — check
-   the picture). Aim for under 600 KB.
+   installed on the machine, headless, at 2× for sharp text. Width about 1200 px for a page
+   (about 760 px for an email); the height chosen so that **nothing is cut** (the page's scroll
+   areas show all their content — check the picture). Under 600 KB: for a long page add the
+   scale `1.5` as the fourth argument (resizing the PNG afterwards makes it heavier, not lighter).
 6. **Keep the source.** Commit `<name>.html` next to `<name>.png`, with a comment at its top:
    what it shows, the exact re-shoot command, the model and the date of the answers. Re-shoot
    when the widget or the answers change.
