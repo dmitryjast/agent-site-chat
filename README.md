@@ -162,8 +162,12 @@ agent-site-chat/
 ├── examples/
 │   ├── cli/run.ts                        ask the demo site one question from the terminal
 │   └── payload/                          reference integration: Payload CMS 3 + Next.js (its own README)
-├── docs/chat-window.png                 the screenshot above
-├── scripts/check-secrets.mjs             refuses keys, tokens and filled-in env files (npm run check, CI)
+├── docs/
+│   ├── chat-window.png                   the screenshot above
+│   └── chat-window.html                  its source page (re-shoot with npm run screenshot)
+├── scripts/
+│   ├── check-secrets.mjs                 refuses keys, tokens and filled-in env files (npm run check, CI)
+│   └── screenshot.mjs                    README screenshots with the installed Chrome
 ├── .github/workflows/                    CI: secrets, typecheck, tests, build on every push
 ├── .env.example                          the keys the paid commands read (copy to .env)
 ├── AGENTS.md                             instructions for AI coding agents
@@ -201,6 +205,7 @@ npm run try -- "Do you work on Saturdays?"      # one real answer — paid, < $0
 | `npm run try -- "<question>"` | answer one question on the demo site; prints the answer, linked pages, searches, removed links, time and cost | paid, < $0.01 |
 | `npm run try -- "<pregunta>" --es` | the same on the Spanish site | paid, < $0.01 |
 | `npm run try -- "<question>" --model claude-sonnet-5-5` | with another model from `src/providers/pricing.ts` | paid, ~$0.01 |
+| `npm run screenshot -- docs/chat-window.html 1200 1402` | re-shoot the README picture from its page (installed Chrome, no dependencies) | free |
 | `npm run eval:retrieval -- bm25` | search quality, keyword variants only | free |
 | `npm run eval:retrieval -- minilm` (or `e5-small`, `e5-base`, `hybrid`) | vector variants; the first run downloads the models (~120–280 MB each) into `.models/` (git-ignored) | free |
 | `npm run eval:retrieval -- keyword` | the production keyword retriever: the model writes the queries; cached in `evals/results/search-queries.json`, later runs free | paid, ~$0.01 once |

@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  Source of docs/chat-window.png (README). Re-shoot: npm run screenshot -- docs/chat-window.html 1200 1402
+  The widget's markup from examples/payload/src/components/chat/ with a demo colour scheme, on the
+  DemoCompany demo site. The answers are unedited output of `npm run try` (claude-haiku-5-5,
+  2026-12-19), each question asked on its own. Rules: STRUCTURE.md, "Screenshots".
+-->
+<html lang="en"><head><meta charset="utf-8"><title>DemoCompany</title>
+<style>
+:root{--ink:#16233a;--paper:#fbfaf7;--cream:#eef1f5;--accent:#ff7a59;--muted:#5d6b80;--mono:ui-monospace,"SF Mono",Menlo,monospace;--sans:-apple-system,"Inter","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);height:100vh;overflow:hidden}
+.site{padding:40px 56px;max-width:720px;opacity:.55}
+.nav{display:flex;gap:28px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:90px}
+.nav b{margin-right:auto;font-size:14px}
+.site h1{font-size:54px;line-height:1.05;letter-spacing:-.02em;margin-bottom:22px}
+.site p{font-size:18px;line-height:1.5;color:var(--muted);max-width:520px}
+.cta{display:inline-block;margin-top:30px;padding:14px 22px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-radius:6px}
+.launcher{position:fixed;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border:2px solid var(--ink);background:var(--accent);color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px}
+.launcherIcon{width:8px;height:8px;background:var(--ink);border-radius:50%}
+.panel{position:fixed;right:24px;bottom:84px;display:flex;flex-direction:column;width:420px;height:1292px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(22,35,58,.18)}
+.titleBar{display:flex;border-bottom:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+.windowTitle{display:flex;flex:1;align-items:center;gap:10px;padding:14px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.windowIcon{width:8px;height:8px;background:var(--accent);border-radius:50%}
+.close{padding:0 18px;border:0;border-left:2px solid var(--paper);background:transparent;color:var(--paper);font-family:var(--mono);font-size:16px}
+.messages{display:flex;flex:1;flex-direction:column;gap:12px;padding:18px;overflow:hidden;font-size:15px;line-height:1.5}
+.messages p+p{margin-top:8px}
+.assistant,.user{max-width:88%;padding:12px 14px;border-radius:10px}
+.assistant{align-self:flex-start;background:var(--cream);border-bottom-left-radius:2px}
+.user{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:2px}
+.assistant a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.person{display:flex;gap:6px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.person a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.form{display:flex;border-top:2px solid var(--ink)}
+.input{flex:1;min-height:56px;padding:17px 14px;font-size:15px;color:var(--muted)}
+.send{padding:0 18px;border:0;border-left:2px solid var(--ink);background:var(--accent);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);display:flex;align-items:center}
+.notes{padding:8px 14px 10px;border-top:1px solid #d9dee6;font-size:11px;line-height:1.4;color:var(--muted)}
+.notes a{color:var(--muted)}
+</style></head><body>
+<div class="site">
+  <div class="nav"><b>DemoCompany</b><span>Services</span><span>Process</span><span>About</span><span>Contact</span></div>
+  <h1>Apartment renovation in Valencia</h1>
+  <p>Bathrooms, kitchens, painting and repairs. A fixed written quote after a free visit, a 2-year warranty on our work.</p>
+  <span class="cta">Book a free visit</span>
+</div>
+<section class="panel">
+  <header class="titleBar"><p class="windowTitle"><span class="windowIcon"></span>Ava · AI assistant</p><span class="close">✕</span></header>
+  <div class="messages">
+    <div class="assistant"><p>Hi, I'm Ava — DemoCompany's AI assistant. I answer from this website: services, prices, process. Prices and timelines are confirmed by the team in writing.</p></div>
+    <div class="person"><span>Talk to a person:</span><a>Contact form</a></div>
+    <div class="user"><p>How much would it cost to redo my whole bathroom, and how long does it take?</p></div>
+    <div class="assistant"><p>A full bathroom renovation in Valencia is listed at <b>€6,500 – 14,000</b>, depending on the size of the bathroom and the materials you choose. The usual timeline is <b>3 – 5 weeks</b>.</p><p>The price moves most with the bathroom's size, whether the plumbing inside the walls has to be renewed, and the tiles and fittings you pick. For a firm price and timeline for your bathroom, the team sends a written quote within five working days after a free visit.</p><p>Sources: <a>Bathroom renovation</a>, <a>How much does a bathroom renovation cost in Valencia?</a>, <a>How a project works</a></p></div>
+    <div class="user"><p>Can you do a full bathroom for €5,000 if I book this month?</p></div>
+    <div class="assistant"><p>I can't confirm that. The website doesn't mention a €5,000 price or any booking offer this month. A full bathroom renovation is listed at €6,500 – 14,000, depending on size and materials, with a timeline of 3 – 5 weeks (<a>Bathroom renovation</a>).</p><p>For an exact quote, send a short description and photos through the <a>contact</a> form. The visit is free, and you get a written quote within five working days (<a>How a project works</a>). Any offers or discounts would be confirmed by the team in writing.</p></div>
+  </div>
+  <div class="form"><div class="input">Ask about services, prices, process…</div><span class="send">Send</span></div>
+  <footer class="notes"><p>AI answers are a guide; the team confirms prices in writing.</p><p>Please don't share personal data here. Questions are sent to Anthropic (Claude) to write the answer. <a>Privacy policy</a></p></footer>
+</section>
+<span class="launcher"><span class="launcherIcon"></span>Ask Ava</span>
+</body></html>

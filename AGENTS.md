@@ -24,6 +24,7 @@ npm run eval:retrieval -- bm25               # search quality, keyword variants 
 npm run eval:retrieval                       # all variants — model-query variants PAID (~$0.01 once)
 npm run eval:answers [-- nojudge]            # answer quality — PAID (~$0.15 / ~$0.02), needs .env
 npm run eval:regrade -- evals/results/<file> # re-grade saved results — free
+npm run screenshot -- docs/chat-window.html 1200 1402  # README picture — free
 ```
 
 **Never run `npm run try`, `npm run eval:answers` or a paid `eval:retrieval` variant without the
@@ -52,7 +53,8 @@ evals/
   answers/            answer evals: cases, code graders, judge, runner, regrade
 examples/cli/         ask the demo site one question
 examples/payload/     reference integration (Payload CMS + Next.js); excluded from tsc
-scripts/              check-secrets.mjs
+docs/                 README picture + its source page
+scripts/              check-secrets.mjs, screenshot.mjs
 ```
 
 ## Architecture rules
@@ -111,7 +113,12 @@ scripts/              check-secrets.mjs
 - TypeScript strict, ESM, 2-space indent, single quotes, no semicolons.
 - Comments and docs in English. Comments explain *why*, not what the code does.
 - No personal contact data, client names or secrets anywhere in the repository (including
-  fixtures, examples and commit messages). Commits use the GitHub noreply email.
+  fixtures, examples, screenshots and commit messages). Commits use the GitHub noreply email.
+- Keys only in the git-ignored `.env`; `.env.example` stays empty; `npm run check:secrets`
+  must pass before every commit.
+- README screenshots follow STRUCTURE.md, "Screenshots": a static page with a demo colour
+  scheme, real unedited output, a caption with model, time and cost, the source page committed
+  (`docs/chat-window.html`; re-shoot command at its top).
 - Commit messages: short, plain language, what changed for the user of the agent.
 - Keep `README.md`, `CHANGELOG.md` and this file in sync with behaviour changes.
 

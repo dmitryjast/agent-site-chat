@@ -31,7 +31,8 @@
     "eval:regrade": "tsx evals/answers/regrade.ts",
     "eval:retrieval": "tsx --env-file-if-exists=.env evals/retrieval/run.ts",
     "eval:answers": "tsx --env-file-if-exists=.env evals/answers/run.ts",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "screenshot": "node scripts/screenshot.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.120",
